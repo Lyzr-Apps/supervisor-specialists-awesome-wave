@@ -1,0 +1,24 @@
+{
+  "agent_name": "WhatsApp Formatter Agent",
+  "agent_id": "6979fe57a5d355f8aa48b6c1",
+  "test_message": "{\"clientName\": \"Robert Johnson\", \"personalizedContent\": \"Your portfolio showed positive movement this week with strong performance in your Technology holdings. Our research team published insights on emerging tech trends.\", \"portfolioMovement\": \"+1.8%\", \"researchMention\": \"Tech Trends Q1 2026\"}",
+  "expected_purpose": "custom",
+  "timestamp": "2026-01-28T12:20:27.770508",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "formatted_message": "Hi Robert,\n\nYour weekly market pulse \ud83d\udcca\n\nThis week, your portfolio moved up by 1.8%, thanks to strong performance in your Technology holdings.\n\n\ud83d\udcc4 New Research: \"Tech Trends Q1 2026\" \u2013 fresh insights on emerging tech shaping the markets.\n\nInterested in what this means for your strategy? Let\u2019s schedule a portfolio review!\n\nNBC Wealth Management",
+      "message_type": "weekly_pulse",
+      "character_count": 314,
+      "cta_included": true,
+      "compliance_check": true
+    },
+    "metadata": {
+      "agent_name": "WhatsApp Formatter Agent",
+      "timestamp": "2024-06-08T12:00:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"formatted_message\": \"Hi Robert,\\n\\nYour weekly market pulse \ud83d\udcca\\n\\nThis week, your portfolio moved up by 1.8%, thanks to strong performance in your Technology holdings.\\n\\n\ud83d\udcc4 New Research: \\\"Tech Trends Q1 2026\\\" \u2013 fresh insights on emerging tech shaping the markets.\\n\\nInterested in what this means for your strategy? Let\u2019s schedule a portfolio review!\\n\\nNBC Wealth Management\",\n    \"message_type\": \"weekly_pulse\",\n    \"character_count\": 314,\n    \"cta_included\": true,\n    \"compliance_check\": true\n  },\n  \"metadata\": {\n    \"agent_name\": \"WhatsApp Formatter Agent\",\n    \"timestamp\": \"2024-06-08T12:00:00Z\"\n  }\n}"
+}

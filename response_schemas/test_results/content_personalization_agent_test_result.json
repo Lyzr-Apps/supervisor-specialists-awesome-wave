@@ -1,0 +1,28 @@
+{
+  "agent_name": "Content Personalization Agent",
+  "agent_id": "6979fe3c88953e3309db336f",
+  "test_message": "{\"clientName\": \"Jane Doe\", \"portfolioMovement\": \"+2.5%\", \"sectorHoldings\": [\"Healthcare\", \"Technology\"], \"availableResearch\": \"Healthcare Innovation Report 2026\"}",
+  "expected_purpose": "parser",
+  "timestamp": "2026-01-28T12:20:25.294605",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "personalized_content": "Given your holdings in the healthcare and technology sectors, recent markets have shown a positive trend with your portfolio moving up by 2.5%. The healthcare sector has seen increased attention, particularly highlighted in the recently published 'Healthcare Innovation Report 2026', which discusses advancements and evolving trends within the industry. Meanwhile, the technology sector continues to experience dynamic shifts influenced by ongoing innovation and market demand. Staying informed of such sector developments may help you understand recent portfolio movements.",
+      "matched_sectors": [
+        "Healthcare",
+        "Technology"
+      ],
+      "research_references": [
+        "Healthcare Innovation Report 2026"
+      ],
+      "compliance_check": true
+    },
+    "metadata": {
+      "agent_name": "Content Personalization Agent",
+      "timestamp": "2024-06-19T19:50:15Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"personalized_content\": \"Given your holdings in the healthcare and technology sectors, recent markets have shown a positive trend with your portfolio moving up by 2.5%. The healthcare sector has seen increased attention, particularly highlighted in the recently published 'Healthcare Innovation Report 2026', which discusses advancements and evolving trends within the industry. Meanwhile, the technology sector continues to experience dynamic shifts influenced by ongoing innovation and market demand. Staying informed of such sector developments may help you understand recent portfolio movements.\",\n    \"matched_sectors\": [\"Healthcare\", \"Technology\"],\n    \"research_references\": [\"Healthcare Innovation Report 2026\"],\n    \"compliance_check\": true\n  },\n  \"metadata\": {\n    \"agent_name\": \"Content Personalization Agent\",\n    \"timestamp\": \"2024-06-19T19:50:15Z\"\n  }\n}"
+}

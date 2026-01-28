@@ -1,0 +1,184 @@
+{
+  "workflow_name": "NBC Wealth Pulse System",
+  "description": "Analyzes portfolio events, classifies urgency (SMS vs WhatsApp), ensures compliance, and coordinates sub-agents to generate appropriate client communications",
+  "version": "1.0.0",
+  "created_at": "2026-01-28",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Portfolio Event Input",
+      "nodeCategory": "input",
+      "position": {
+        "x": 100,
+        "y": 200
+      }
+    },
+    {
+      "id": "wealth_pulse_coordinator",
+      "type": "Agent",
+      "label": "Wealth Pulse Coordinator",
+      "nodeCategory": "agent",
+      "agent_id": "6979fe9b88953e3309db3391",
+      "agent_name": "Wealth Pulse Coordinator",
+      "agent_type": "manager",
+      "position": {
+        "x": 400,
+        "y": 200
+      }
+    },
+    {
+      "id": "content_personalization_agent",
+      "type": "Agent",
+      "label": "Content Personalization Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6979fe3c88953e3309db336f",
+      "agent_name": "Content Personalization Agent",
+      "agent_type": "sub_agent",
+      "position": {
+        "x": 700,
+        "y": 100
+      }
+    },
+    {
+      "id": "whatsapp_formatter_agent",
+      "type": "Agent",
+      "label": "WhatsApp Formatter Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6979fe57a5d355f8aa48b6c1",
+      "agent_name": "WhatsApp Formatter Agent",
+      "agent_type": "sub_agent",
+      "position": {
+        "x": 700,
+        "y": 200
+      }
+    },
+    {
+      "id": "sms_formatter_agent",
+      "type": "Agent",
+      "label": "SMS Formatter Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6979fe75a5d355f8aa48b6d0",
+      "agent_name": "SMS Formatter Agent",
+      "agent_type": "sub_agent",
+      "position": {
+        "x": 700,
+        "y": 300
+      }
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Communication Output",
+      "nodeCategory": "end",
+      "position": {
+        "x": 1000,
+        "y": 200
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "wealth_pulse_coordinator",
+      "label": "Portfolio Event"
+    },
+    {
+      "source": "wealth_pulse_coordinator",
+      "target": "content_personalization_agent",
+      "label": "Generate Content"
+    },
+    {
+      "source": "wealth_pulse_coordinator",
+      "target": "whatsapp_formatter_agent",
+      "label": "Format WhatsApp (Routine)"
+    },
+    {
+      "source": "wealth_pulse_coordinator",
+      "target": "sms_formatter_agent",
+      "label": "Format SMS (Critical)"
+    },
+    {
+      "source": "content_personalization_agent",
+      "target": "output_node",
+      "label": "Personalized Content"
+    },
+    {
+      "source": "whatsapp_formatter_agent",
+      "target": "output_node",
+      "label": "WhatsApp Message"
+    },
+    {
+      "source": "sms_formatter_agent",
+      "target": "output_node",
+      "label": "SMS Alert"
+    }
+  ],
+  "agents": [
+    {
+      "agent_id": "6979fe9b88953e3309db3391",
+      "name": "Wealth Pulse Coordinator",
+      "type": "manager",
+      "description": "Analyzes incoming portfolio events, classifies urgency (Severity Level 1= SMS, routine = WhatsApp), ensures compliance rules (no dollar amounts, no account numbers, no advice), and coordinates sub-agents to generate and route appropriate client communications",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        "6979fe3c88953e3309db336f",
+        "6979fe57a5d355f8aa48b6c1",
+        "6979fe75a5d355f8aa48b6d0"
+      ]
+    },
+    {
+      "agent_id": "6979fe3c88953e3309db336f",
+      "name": "Content Personalization Agent",
+      "type": "sub_agent",
+      "description": "Matches client holdings to relevant content (research reports, market news), generates informational-only text summaries without buy/sell recommendations, ensures messaging is compliant and personalized to client's portfolio sector exposure",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 1
+    },
+    {
+      "agent_id": "6979fe57a5d355f8aa48b6c1",
+      "name": "WhatsApp Formatter Agent",
+      "type": "sub_agent",
+      "description": "Formats weekly pulse messages for WhatsApp delivery - creates engaging, compliant nurture content with percentage movements (no dollar amounts), relevant research mentions, and clear call-to-actions for client engagement",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 1
+    },
+    {
+      "agent_id": "6979fe75a5d355f8aa48b6d0",
+      "name": "SMS Formatter Agent",
+      "type": "sub_agent",
+      "description": "Formats critical alert messages for SMS delivery - creates concise, urgent alert text for high-priority events (margin calls, KYC expiry), directs client to secure portal or advisor contact, includes \"Do not reply\" disclaimer",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1
+    }
+  ],
+  "workflow_logic": {
+    "trigger": "Process Communication button on Main Dashboard",
+    "flow": [
+      "1. User inputs portfolio event via Main Dashboard",
+      "2. Wealth Pulse Coordinator receives event and analyzes urgency",
+      "3. Coordinator classifies as Severity Level 1 (SMS) or Routine (WhatsApp)",
+      "4. Coordinator delegates to Content Personalization Agent for base content",
+      "5. Coordinator routes to appropriate formatter:",
+      "   - WhatsApp Formatter Agent for routine weekly pulse",
+      "   - SMS Formatter Agent for critical alerts",
+      "6. Final formatted message returned to output for delivery"
+    ],
+    "compliance_rules": [
+      "No dollar amounts or account values",
+      "No account numbers",
+      "No investment advice or buy/sell recommendations",
+      "Percentage movements only",
+      "Informational content only"
+    ]
+  }
+}

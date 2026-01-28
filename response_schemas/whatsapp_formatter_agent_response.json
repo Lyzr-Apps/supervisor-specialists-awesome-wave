@@ -1,0 +1,52 @@
+{
+  "agent_name": "WhatsApp Formatter Agent",
+  "agent_id": "6979fe57a5d355f8aa48b6c1",
+  "agent_purpose": "custom",
+  "description": "Formats weekly pulse messages for WhatsApp with compliance checks and engagement CTAs",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "formatted_message": "string",
+      "message_type": "string",
+      "character_count": "number",
+      "cta_included": "boolean",
+      "compliance_check": "boolean"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "formatted_message": "Hi Robert,\n\nYour weekly market pulse \ud83d\udcca\n\nThis week, your portfolio moved up by 1.8%, thanks to strong performance in your Technology holdings.\n\n\ud83d\udcc4 New Research: \"Tech Trends Q1 2026\" \u2013 fresh insights on emerging tech shaping the markets.\n\nInterested in what this means for your strategy? Let\u2019s schedule a portfolio review!\n\nNBC Wealth Management",
+      "message_type": "weekly_pulse",
+      "character_count": 314,
+      "cta_included": true,
+      "compliance_check": true
+    },
+    "metadata": {
+      "agent_name": "WhatsApp Formatter Agent",
+      "timestamp": "2024-06-08T12:00:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-28T12:20:27.771464",
+  "test_message_used": "Provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "formatted_message": "Hi Robert,\n\nYour weekly market pulse \ud83d\udcca\n\nThis week, your portfolio moved up by 1.8%, thanks to strong performance in your Technology holdings.\n\n\ud83d\udcc4 New Research: \"Tech Trends Q1 2026\" \u2013 fresh insights on emerging tech shaping the markets.\n\nInterested in what this means for your strategy? Let\u2019s schedule a portfolio review!\n\nNBC Wealth Management",
+      "message_type": "weekly_pulse",
+      "character_count": 314,
+      "cta_included": true,
+      "compliance_check": true
+    },
+    "metadata": {
+      "agent_name": "WhatsApp Formatter Agent",
+      "timestamp": "2024-06-08T12:00:00Z"
+    }
+  },
+  "test_passed": true
+}

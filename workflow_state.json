@@ -1,0 +1,49 @@
+{
+  "workflow_name": "NBC Wealth Pulse System",
+  "status": "completed",
+  "created_at": "2026-01-28T00:00:00Z",
+  "last_updated": "2026-01-28T00:00:00Z",
+  "agents_created": 4,
+  "agents": {
+    "manager": {
+      "agent_id": "6979fe9b88953e3309db3391",
+      "name": "Wealth Pulse Coordinator",
+      "status": "active",
+      "response_schema": "response_schemas/wealth_pulse_coordinator_response.json"
+    },
+    "sub_agents": [
+      {
+        "agent_id": "6979fe3c88953e3309db336f",
+        "name": "Content Personalization Agent",
+        "status": "active",
+        "response_schema": "response_schemas/content_personalization_agent_response.json"
+      },
+      {
+        "agent_id": "6979fe57a5d355f8aa48b6c1",
+        "name": "WhatsApp Formatter Agent",
+        "status": "active",
+        "response_schema": "response_schemas/whatsapp_formatter_agent_response.json"
+      },
+      {
+        "agent_id": "6979fe75a5d355f8aa48b6d0",
+        "name": "SMS Formatter Agent",
+        "status": "active",
+        "response_schema": "response_schemas/sms_formatter_agent_response.json"
+      }
+    ]
+  },
+  "workflow_structure": {
+    "nodes": 6,
+    "edges": 7,
+    "entry_point": "input_node",
+    "exit_point": "output_node"
+  },
+  "configuration": {
+    "provider": "OpenAI",
+    "primary_model": "gpt-4.1",
+    "manager_temperature": 0.3,
+    "sub_agent_temperature": 0.4,
+    "tools_enabled": false,
+    "knowledge_base_enabled": false
+  }
+}

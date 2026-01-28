@@ -1,0 +1,25 @@
+{
+  "agent_name": "SMS Formatter Agent",
+  "agent_id": "6979fe75a5d355f8aa48b6d0",
+  "test_message": "{\"clientName\": \"Sarah Williams\", \"alertType\": \"Margin Call Warning\", \"severityLevel\": \"Level 1\"}",
+  "expected_purpose": "custom",
+  "timestamp": "2026-01-28T12:20:29.941310",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "formatted_message": "URGENT: Margin Call Warning\n\nAction required for your account. Please login to your secure portal or contact your advisor immediately.\n\nPortal: https://nbcwm.com/portal\nAdvisor: 1-800-555-0199\n\nDo not reply to this message.\n\nNBC Wealth Management",
+      "message_type": "critical_alert",
+      "character_count": 223,
+      "urgency_level": "Level 1",
+      "includes_disclaimer": true,
+      "compliance_check": true
+    },
+    "metadata": {
+      "agent_name": "SMS Formatter Agent",
+      "timestamp": "2024-06-14T09:29:07Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"formatted_message\": \"URGENT: Margin Call Warning\\n\\nAction required for your account. Please login to your secure portal or contact your advisor immediately.\\n\\nPortal: https://nbcwm.com/portal\\nAdvisor: 1-800-555-0199\\n\\nDo not reply to this message.\\n\\nNBC Wealth Management\",\n    \"message_type\": \"critical_alert\",\n    \"character_count\": 223,\n    \"urgency_level\": \"Level 1\",\n    \"includes_disclaimer\": true,\n    \"compliance_check\": true\n  },\n  \"metadata\": {\n    \"agent_name\": \"SMS Formatter Agent\",\n    \"timestamp\": \"2024-06-14T09:29:07Z\"\n  }\n}"
+}

@@ -1,0 +1,55 @@
+{
+  "agent_name": "SMS Formatter Agent",
+  "agent_id": "6979fe75a5d355f8aa48b6d0",
+  "agent_purpose": "custom",
+  "description": "Formats critical alert messages for SMS with urgency indicators and compliance disclaimers",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "formatted_message": "string",
+      "message_type": "string",
+      "character_count": "number",
+      "urgency_level": "string",
+      "includes_disclaimer": "boolean",
+      "compliance_check": "boolean"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "formatted_message": "URGENT: Margin Call Warning\n\nAction required for your account. Please login to your secure portal or contact your advisor immediately.\n\nPortal: https://nbcwm.com/portal\nAdvisor: 1-800-555-0199\n\nDo not reply to this message.\n\nNBC Wealth Management",
+      "message_type": "critical_alert",
+      "character_count": 223,
+      "urgency_level": "Level 1",
+      "includes_disclaimer": true,
+      "compliance_check": true
+    },
+    "metadata": {
+      "agent_name": "SMS Formatter Agent",
+      "timestamp": "2024-06-14T09:29:07Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-28T12:20:29.943042",
+  "test_message_used": "Provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "formatted_message": "URGENT: Margin Call Warning\n\nAction required for your account. Please login to your secure portal or contact your advisor immediately.\n\nPortal: https://nbcwm.com/portal\nAdvisor: 1-800-555-0199\n\nDo not reply to this message.\n\nNBC Wealth Management",
+      "message_type": "critical_alert",
+      "character_count": 223,
+      "urgency_level": "Level 1",
+      "includes_disclaimer": true,
+      "compliance_check": true
+    },
+    "metadata": {
+      "agent_name": "SMS Formatter Agent",
+      "timestamp": "2024-06-14T09:29:07Z"
+    }
+  },
+  "test_passed": true
+}
